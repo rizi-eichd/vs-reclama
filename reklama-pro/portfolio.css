@@ -25,3 +25,11 @@
 @media (min-width: 1001px) {
   #works-kaski-kepki .portfolio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+#works-vyshivka .portfolio-card__media {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+#works-vyshivka .portfolio-card__media img[src^="assets/embroidery/"] {
+  object-fit: cover;
+  object-position: center 52%;
+}

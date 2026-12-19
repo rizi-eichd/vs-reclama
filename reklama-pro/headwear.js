@@ -1,8 +1,8 @@
 (() => {
-  for (const gallery of document.querySelectorAll('.headwear-gallery')) {
+  for (const gallery of document.querySelectorAll('.headwear-gallery, .photo-series')) {
     const slides = [...gallery.querySelectorAll('figure')];
     const strip = document.createElement('div');
-    strip.className = 'headwear-thumbs';
+    strip.className = gallery.classList.contains('photo-series') ? 'photo-thumbs' : 'headwear-thumbs';
     strip.setAttribute('role', 'group');
     strip.setAttribute('aria-label', 'Выбор фотографии');
     function select(index) {

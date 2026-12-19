@@ -145,31 +145,31 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   border-left: 2px solid var(--line);
 }
 .headwear > section { min-width: 0; }
-.headwear-gallery {
+:is(.headwear-gallery, .photo-series) {
   display: grid;
   gap: 12px;
   margin-bottom: 20px;
 }
-.headwear-gallery.is-ready figure { display: none; }
-.headwear-gallery.is-ready figure.is-current { display: contents; }
-.branding .headwear-gallery figure img {
+:is(.headwear-gallery, .photo-series).is-ready figure { display: none; }
+:is(.headwear-gallery, .photo-series).is-ready figure.is-current { display: contents; }
+.branding :is(.headwear-gallery, .photo-series) figure img {
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center;
 }
 #kepki .headwear-gallery figure img { object-position: center 12%; }
-.headwear-gallery figcaption {
+:is(.headwear-gallery, .photo-series) figcaption {
   order: 2;
   padding: 0;
   color: var(--brand-blue);
 }
-.headwear-gallery .photo-open { border-radius: var(--radius); }
-.headwear-thumbs {
+:is(.headwear-gallery, .photo-series) .photo-open { border-radius: var(--radius); }
+:is(.headwear-thumbs, .photo-thumbs) {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(6px, 1cqi, 10px);
 }
-.headwear-thumbs button {
+:is(.headwear-thumbs, .photo-thumbs) button {
   aspect-ratio: 1;
   min-width: 0;
   border: none;
@@ -178,10 +178,10 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   cursor: pointer;
   padding: 0;
 }
-.headwear-thumbs img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
-.headwear-thumbs button[aria-pressed="true"] { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
-.headwear-thumbs button:hover,
-.corporate-site .headwear-thumbs button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+:is(.headwear-thumbs, .photo-thumbs) img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+:is(.headwear-thumbs, .photo-thumbs) button[aria-pressed="true"] { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+:is(.headwear-thumbs, .photo-thumbs) button:hover,
+.corporate-site :is(.headwear-thumbs, .photo-thumbs) button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 @container (min-width: 746px) {
   .headwear { gap: calc(2 * var(--space)); }
   .headwear > section + section { position: relative; border: 0; padding: 0; }
@@ -191,7 +191,7 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
     inset: 0 auto 0 calc(-1 * var(--space));
     border-left: 1px solid var(--line);
   }
-  .headwear-gallery figcaption { min-height: 84px; }
+  :is(.headwear-gallery, .photo-series) figcaption { min-height: 84px; }
 }
 .headwear h3 { margin-top: 22px; }
 .corporate-site .headwear h2 { font-size: clamp(28px, 3.6cqi, 36px); margin-bottom: 14px; }
@@ -230,10 +230,26 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
 }
 
 /* Сохраняем пропорции оригинала при увеличении снимка. */
-[data-service="kaski-kepki"] .photo-viewer__media { height: auto; }
-[data-service="kaski-kepki"] .photo-viewer__media img {
+:is([data-service="kaski-kepki"], [data-service="vyshivka"]) .photo-viewer__media { height: auto; }
+:is([data-service="kaski-kepki"], [data-service="vyshivka"]) .photo-viewer__media img {
   width: auto;
   max-width: 100%;
   height: auto;
   max-height: min(64dvh, 750px);
+}
+
+/* Два изделия с выбором ракурса и четыре примера производства. */
+.embroidered-jackets,
+[data-service="vyshivka"] .service-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.embroidered-jackets .photo-series { margin-bottom: 0; min-width: 0; }
+.embroidered-jackets .photo-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.embroidered-jackets .photo-series figure img { aspect-ratio: 3 / 4; }
+.embroidered-jackets .photo-thumbs img { object-position: center 57%; }
+@container (max-width: 570px) {
+  .embroidered-jackets,
+  [data-service="vyshivka"] .service-examples { grid-template-columns: 1fr; }
 }
