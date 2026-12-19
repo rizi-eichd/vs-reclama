@@ -90,7 +90,7 @@
       ['signs', 'Вывески', section => section.id.includes('vyveski')],
       ['stands', 'Стенды', section => section.id === 'works-stendy'],
       ['cars', 'Автомобили', section => section.id === 'works-dop-uslugi'],
-      ['clothes', 'Логотипы на одежду', section => /termopechat|dtf-pechat|vyshivka/.test(section.id)],
+      ['clothes', 'Логотипы на одежду', section => /termopechat|dtf-pechat|vyshivka|kaski-kepki/.test(section.id)],
       ['safety', 'Охрана труда', section => /plany-evakuacii|ohrana/.test(section.id)]
     ];
     const nav = document.querySelector('.portfolio-nav');

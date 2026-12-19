@@ -144,21 +144,55 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   inset: 50px auto 6px 21px;
   border-left: 2px solid var(--line);
 }
-.headwear section + section {
-  border-left: 1px solid var(--line);
-  padding-left: var(--space);
+.headwear > section { min-width: 0; }
+.headwear-gallery {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.headwear svg {
-  display: block;
-  width: 106px;
-  margin-bottom: 14px;
-  fill: none;
-  stroke: var(--brand-blue);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+.headwear-gallery.is-ready figure { display: none; }
+.headwear-gallery.is-ready figure.is-current { display: contents; }
+.branding .headwear-gallery figure img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
 }
-.headwear .accent { stroke: var(--orange); stroke-width: 4; }
+#kepki .headwear-gallery figure img { object-position: center 12%; }
+.headwear-gallery figcaption {
+  order: 2;
+  padding: 0;
+  color: var(--brand-blue);
+}
+.headwear-gallery .photo-open { border-radius: var(--radius); }
+.headwear-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1cqi, 10px);
+}
+.headwear-thumbs button {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 5px;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+.headwear-thumbs img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.headwear-thumbs button[aria-pressed="true"] { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.headwear-thumbs button:hover,
+.corporate-site .headwear-thumbs button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@container (min-width: 746px) {
+  .headwear { gap: calc(2 * var(--space)); }
+  .headwear > section + section { position: relative; border: 0; padding: 0; }
+  .headwear > section + section::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 calc(-1 * var(--space));
+    border-left: 1px solid var(--line);
+  }
+  .headwear-gallery figcaption { min-height: 84px; }
+}
 .headwear h3 { margin-top: 22px; }
 .corporate-site .headwear h2 { font-size: clamp(28px, 3.6cqi, 36px); margin-bottom: 14px; }
 .service-contact p:last-child { display: flex; flex-wrap: wrap; gap: 6px 24px; }
@@ -171,7 +205,6 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
     border-left: none;
     border-top: 1px solid var(--line);
   }
-  .headwear svg { width: 88px; }
   .service-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-examples figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .service-examples figure:last-child:nth-child(odd) img { aspect-ratio: auto; }
@@ -194,4 +227,13 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   .corporate-site[data-service] .content-wrap { padding-top: 26px; }
   .corporate-site[data-service] .related-directions { gap: 7px; margin-top: 18px; }
   .corporate-site[data-service] .related-directions a { padding: 7px 12px; }
+}
+
+/* Сохраняем пропорции оригинала при увеличении снимка. */
+[data-service="kaski-kepki"] .photo-viewer__media { height: auto; }
+[data-service="kaski-kepki"] .photo-viewer__media img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(64dvh, 750px);
 }

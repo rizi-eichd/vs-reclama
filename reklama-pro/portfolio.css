@@ -19,3 +19,9 @@
 .portfolio-cta h2{margin-top:0}
 @media(max-width:1000px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.portfolio-grid{grid-template-columns:1fr}.portfolio-heading{align-items:flex-start;flex-direction:column;gap:8px}.portfolio-nav{gap:8px}.portfolio-nav a{font-size:1.02rem;padding:8px 12px}.portfolio-card__media img,.portfolio-card__media svg{max-height:none}}
+
+#works-kaski-kepki .portfolio-card__media { aspect-ratio: 1; }
+#works-kaski-kepki .portfolio-card__media img { object-fit: cover; object-position: center 12%; }
+@media (min-width: 1001px) {
+  #works-kaski-kepki .portfolio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
