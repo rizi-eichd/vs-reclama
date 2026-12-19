@@ -288,3 +288,44 @@ body.corporate-site .site-footer .site-footer__partner{font-size:19px}
   body.corporate-site .site-footer .site-footer__brand{font-size:32px}
   body.corporate-site .site-footer .site-footer__partner{font-size:17px}
 }
+
+/* Ссылка на раздел и отдельная кнопка подменю в шапке. */
+@media (min-width: 901px) {
+  body.corporate-site .nav-dropdown__trigger[data-page="naruzhnaya-reklama"] {
+    flex: 1 1 auto;
+    width: auto;
+    border-radius: 999px 0 0 999px;
+    padding-inline: 16px 10px;
+  }
+  .nav-dropdown__toggle {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 44px;
+    padding: 0 4px 0 0;
+    border: 0;
+    border-left: 1px solid #ffffff59;
+    border-radius: 0 999px 999px 0;
+    background: var(--brand-blue);
+    color: #fff;
+    cursor: pointer;
+  }
+  .nav-dropdown__toggle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .is-active + .nav-dropdown__toggle { background: #003775; }
+  .nav-dropdown__toggle:hover,
+  .nav-dropdown__toggle[aria-expanded="true"] { background: var(--brand-blue-hover); }
+  .nav-dropdown__toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+  .nav-dropdown__toggle[aria-expanded="true"] + .nav-dropdown__panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  .nav-dropdown__panel[hidden] { display: none; }
+}

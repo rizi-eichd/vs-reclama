@@ -90,6 +90,43 @@
 
   document.querySelectorAll(".nav-dropdown__trigger").forEach((trigger) => {
     const dropdown = trigger.closest(".nav-dropdown");
+    const toggle = dropdown.querySelector(".nav-dropdown__toggle");
+    if (toggle) {
+      // The title remains a native link. The arrow controls the submenu independently.
+      const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+      let hoverAllowed = true;
+      function setOpen(open) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      setOpen(false);
+      toggle.addEventListener("click", () => {
+        hoverAllowed = false;
+        setOpen(panel.hidden);
+      });
+      // Wait for mouse movement so a stationary pointer won't cover the destination page.
+      trigger.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "mouse" && hoverAllowed && panel.hidden) setOpen(true);
+      });
+      dropdown.addEventListener("pointerleave", (event) => {
+        hoverAllowed = true;
+        if (event.pointerType === "mouse" && !panel.contains(document.activeElement)) setOpen(false);
+      });
+      dropdown.addEventListener("focusout", (event) => {
+        if (!dropdown.contains(event.relatedTarget)) setOpen(false);
+      });
+      dropdown.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !panel.hidden) {
+          hoverAllowed = false;
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!dropdown.contains(event.target)) setOpen(false);
+      });
+      return;
+    }
     trigger.addEventListener("click", (e) => {
       if (window.matchMedia("(max-width: 900px)").matches) return;
       e.preventDefault();

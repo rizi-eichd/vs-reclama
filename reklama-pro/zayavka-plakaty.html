@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="styles.css?v=20261015-large" />
   <link rel="stylesheet" href="site-enhancements.css?v=20261015-large" />
   <link rel="stylesheet" href="vendor/intl-tel-input/css/intlTelInput.min.css" />
-<link rel="stylesheet" href="corporate-theme.css?v=20261105-footer" />
+<link rel="stylesheet" href="corporate-theme.css?v=20261219-nav" />
   <meta name="robots" content="noindex,follow" />
 </head>
 <body data-page="ohrana-truda" class="corporate-site">
@@ -36,7 +36,8 @@
         <nav class="nav" aria-label="Основное меню">
           <div class="nav-dropdown">
             <a href="naruzhnaya-reklama.html" class="nav-dropdown__trigger" data-page="naruzhnaya-reklama">Наружная реклама</a>
-            <div class="nav-dropdown__panel">
+            <button type="button" class="nav-dropdown__toggle" aria-label="Подразделы наружной рекламы" aria-expanded="false" aria-controls="outdoor-submenu"></button>
+            <div class="nav-dropdown__panel" id="outdoor-submenu">
               <div class="nav-subgroup">
                 <button type="button" class="nav-subgroup__head">Вывески<span class="nav-subgroup__chevron" aria-hidden="true"></span></button>
                 <div class="nav-subgroup__panel">
@@ -217,7 +218,7 @@
       </p>
     </div>
   </footer>
-  <script src="script.js?v=20260921"></script>
+  <script src="script.js?v=20261219-nav"></script>
   <script src="request-form.js?v=20261015"></script>
   <script src="site-enhancements.js?v=20260922-outdoor"></script>
   <script src="vendor/intl-tel-input/js/intlTelInputWithUtils.min.js"></script>
