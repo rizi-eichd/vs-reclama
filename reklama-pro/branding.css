@@ -125,8 +125,7 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   counter-increment: stage;
 }
 .service-steps li:last-child { padding-bottom: 0; }
-.service-steps li::before {
-  content: counter(stage, decimal-leading-zero);
+.service-steps .stage-number {
   position: absolute;
   inset: 0 auto auto 0;
   display: grid;
@@ -213,7 +212,7 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   .service-benefits li { grid-template-columns: 20px 1fr; gap: 6px 12px; }
   .service-benefits p { grid-column: 2; }
   .service-steps li { padding: 3px 0 24px 48px; }
-  .service-steps li::before { width: 35px; height: 35px; font-size: 18px; }
+  .service-steps .stage-number { width: 35px; height: 35px; font-size: 18px; }
   .service-steps li:not(:last-child)::after { left: 17px; top: 41px; }
 }
 @container (max-width: 500px) {
@@ -253,3 +252,7 @@ body.corporate-site[data-service] .content-wrap .content-card.branding {
   .embroidered-jackets,
   [data-service="vyshivka"] .service-examples { grid-template-columns: 1fr; }
 }
+
+.service-benefits .full-benefit { grid-column: 2 / -1; }
+.branding :is(li, p, h2, h3) { overflow-wrap: anywhere; }
+.service-steps strong { color: var(--brand-blue); }
