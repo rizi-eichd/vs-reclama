@@ -10,7 +10,7 @@
   matchMedia('(max-width:900px)').addEventListener('change',event=>{if(!event.matches)close();});
   const groups={
     'naruzhnaya-reklama':[['Вывески','vyveski.html'],['Световые короба','svetovye-koroba.html'],['Стенды','stendy.html'],['Таблички','tablichki.html'],['Указатели','ukazateli.html'],['Дополнительные услуги','dop-uslugi.html'],['Монтаж','montazh.html'],['Наши работы','nashi-raboty-naruzhnaya.html']],
-    'logotipy-odezhda':[['Термопечать (Термопленка)','termopechat.html'],['DTF-печать','dtf-pechat.html'],['Вышивка','vyshivka.html'],['Каски и кепки','kaski-kepki.html'],['Наши работы','nashi-raboty-logotipy.html']],
+    'logotipy-odezhda':[['Термопечать (пленка)','termopechat.html'],['DTF-печать','dtf-pechat.html'],['Вышивка','vyshivka.html'],['Каски и кепки','kaski-kepki.html'],['Наши работы','nashi-raboty-logotipy.html']],
     'ohrana-truda':[['Знаки безопасности','znaki-tb-perechen.html'],['Плакаты','plakaty-ohrana-perechen.html'],['Планы эвакуации','plany-evakuacii.html'],['Наши работы','nashi-raboty-ohrana.html']],
     'markirovka-trub':[['Самоклеющиеся маркеры','markirovka-trub.html#markery'],['Маркировочные ленты','markirovka-trub.html#lenty'],['Предупреждающие кольца','markirovka-trub.html#kolca'],['Руководство по ГОСТ','markirovka-trub.html#rukovodstvo'],['Нормативные документы','markirovka-trub.html#normativy']]
   };
